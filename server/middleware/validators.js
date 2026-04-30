@@ -143,10 +143,39 @@ const validateChecklistUpdate = (req, res, next) => {
   next();
 };
 
+/**
+ * Alias: validateProfile === validateCompleteProfile.
+ * Used by PUT /api/auth/complete-profile via authRoutes.
+ */
+const validateProfile = validateCompleteProfile;
+
+/**
+ * Validate PUT /api/auth/update-profile body.
+ * All fields are optional — only validates what is present.
+ *
+ * @param {import('express').Request}  req
+ * @param {import('express').Response} res
+ * @param {import('express').NextFunction} next
+ */
+const validateUpdateProfile = (req, res, next) => {
+  const { age, state } = req.body;
+
+  if (age !== undefined && (isNaN(Number(age)) || Number(age) < MIN_PREP_AGE)) {
+    return res.status(400).json({ success: false, error: `Age must be at least ${MIN_PREP_AGE}.` });
+  }
+  if (state !== undefined && (typeof state !== 'string' || !state.trim())) {
+    return res.status(400).json({ success: false, error: 'State must be a non-empty string.' });
+  }
+
+  next();
+};
+
 module.exports = {
   validateRegister,
   validateLogin,
   validateCompleteProfile,
+  validateProfile,
+  validateUpdateProfile,
   validateChat,
   validateQuizSubmit,
   validateChecklistUpdate,
