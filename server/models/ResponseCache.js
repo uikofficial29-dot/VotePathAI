@@ -1,3 +1,11 @@
+/**
+ * @fileoverview Response Cache Model
+ * Persists AI-generated responses with MD5 hash keys and 24-hour TTL.
+ * Reduces redundant API calls and improves response times.
+ *
+ * @module models/ResponseCache
+ */
+
 const mongoose = require('mongoose');
 
 const responseCacheSchema = new mongoose.Schema({
@@ -22,7 +30,7 @@ const responseCacheSchema = new mongoose.Schema({
   },
   expiresAt: {
     type: Date,
-    default: () => new Date(Date.now() + 24 * 60 * 60 * 1000), // 24 hours
+    required: true,
     index: { expires: 0 },
   },
 });

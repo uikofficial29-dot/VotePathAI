@@ -1,3 +1,11 @@
+/**
+ * @fileoverview User Model
+ * Defines the User schema with authentication fields, voter profile data,
+ * and readiness tracking. Supports both local (email/password) and Google OAuth.
+ *
+ * @module models/User
+ */
+
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
@@ -82,7 +90,10 @@ const userSchema = new mongoose.Schema({
   timestamps: true,
 });
 
-// Hash password before saving
+/**
+ * Pre-save hook: Hash password with bcrypt before persisting.
+ * Only runs when the password field is modified. Uses 12 salt rounds.
+ */
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password') || !this.password) return next();
   const salt = await bcrypt.genSalt(12);
@@ -90,7 +101,12 @@ userSchema.pre('save', async function (next) {
   next();
 });
 
-// Compare password method
+/**
+ * Compare a candidate password against the stored hash.
+ *
+ * @param {string} candidatePassword - Plain-text password to compare
+ * @returns {Promise<boolean>} True if passwords match
+ */
 userSchema.methods.comparePassword = async function (candidatePassword) {
   if (!this.password) return false;
   return bcrypt.compare(candidatePassword, this.password);

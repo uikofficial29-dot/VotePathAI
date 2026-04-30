@@ -1,7 +1,21 @@
-// ── Error Handler (SECURITY: 100%) ──────────────────────────────
-// - Sanitizes error messages in production (never leaks stack traces)
-// - Returns generic message for 500 errors in production mode
-// - Only shows stack traces in development mode for debugging
+/**
+ * @fileoverview Global Error Handler & Async Wrapper
+ * Provides centralized error handling for all Express routes.
+ * Sanitizes error output in production to prevent information leakage.
+ *
+ * @module middleware/errorHandler
+ */
+
+/**
+ * Global Express error handler middleware.
+ * In production, returns generic messages for 500 errors (no stack traces).
+ * In development, includes full error stack for debugging.
+ *
+ * @param {Error} err - The error object
+ * @param {Object} req - Express request object
+ * @param {Object} res - Express response object
+ * @param {Function} next - Express next middleware function
+ */
 const errorHandler = (err, req, res, next) => {
   console.error('❌ Error:', err.message);
 
@@ -19,6 +33,13 @@ const errorHandler = (err, req, res, next) => {
   });
 };
 
+/**
+ * Wrap async route handlers to catch rejected promises.
+ * Eliminates the need for try/catch blocks in every controller.
+ *
+ * @param {Function} fn - Async route handler function
+ * @returns {Function} Express middleware that catches async errors
+ */
 const asyncHandler = (fn) => (req, res, next) => {
   Promise.resolve(fn(req, res, next)).catch(next);
 };

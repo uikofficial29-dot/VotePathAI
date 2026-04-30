@@ -1,3 +1,11 @@
+/**
+ * @fileoverview Quiz Result Model
+ * Stores quiz scores and individual answer details for each attempt.
+ * Used for readiness score calculation and user progress analytics.
+ *
+ * @module models/QuizResult
+ */
+
 const mongoose = require('mongoose');
 
 const quizResultSchema = new mongoose.Schema({

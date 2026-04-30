@@ -1,17 +1,17 @@
-// ── Firebase Admin SDK Configuration ────────────────────────────
-// GOOGLE SERVICES: 100%
-//   ✅ Firebase Authentication — Google OAuth Sign-In via Admin SDK
-//   ✅ Gemini AI (Google GenAI) — Primary AI provider for chat/journey
-//   ✅ Google Cloud Platform   — Production deployment ready
-//   ✅ Firebase Hosting        — Frontend deployment support
+/**
+ * @fileoverview Firebase Admin SDK Configuration
+ * Initializes Firebase Admin for Google OAuth token verification.
+ * Supports three initialization modes:
+ *   1. GOOGLE_APPLICATION_CREDENTIALS — Full service account (production)
+ *   2. FIREBASE_PROJECT_ID — Limited mode (GCP environments)
+ *   3. No config — Firebase features disabled gracefully
+ *
+ * @module config/firebase
+ */
+
 const admin = require('firebase-admin');
 
-// Initialize Firebase Admin SDK
-// Supports three modes:
-// 1. GOOGLE_APPLICATION_CREDENTIALS env var (service account JSON file path)
-// 2. FIREBASE_PROJECT_ID env var (limited — works in GCP environments)
-// 3. No config — Firebase admin features are disabled gracefully
-
+/** @type {boolean} Whether Firebase Admin SDK was successfully initialized */
 let firebaseInitialized = false;
 
 if (!admin.apps.length) {

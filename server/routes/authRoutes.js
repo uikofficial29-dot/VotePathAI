@@ -1,3 +1,8 @@
+/**
+ * @fileoverview Authentication API Routes
+ * Handles user registration, login, Google OAuth, and profile management.
+ * @module routes/authRoutes
+ */
 const express = require('express');
 const { register, login, googleAuth, completeProfile, getMe, updateProfile } = require('../controllers/authController');
 const { protect } = require('../middleware/authMiddleware');

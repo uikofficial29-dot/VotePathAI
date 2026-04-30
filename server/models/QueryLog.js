@@ -1,3 +1,11 @@
+/**
+ * @fileoverview Query Log Model
+ * Records every AI interaction for analytics, performance monitoring,
+ * and usage tracking. Indexed by userId and timestamp for fast retrieval.
+ *
+ * @module models/QueryLog
+ */
+
 const mongoose = require('mongoose');
 
 const queryLogSchema = new mongoose.Schema({

@@ -1,3 +1,11 @@
+/**
+ * @fileoverview Chat History Model
+ * Stores conversation history between users and the AI assistant.
+ * Each document contains an array of messages with role (user/assistant) and content.
+ *
+ * @module models/ChatHistory
+ */
+
 const mongoose = require('mongoose');
 
 const messageSchema = new mongoose.Schema({
