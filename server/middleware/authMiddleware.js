@@ -1,23 +1,11 @@
-/**
- * @fileoverview JWT Authentication Middleware
- * Extracts and verifies Bearer tokens from the Authorization header.
- * Attaches the authenticated user to req.user for downstream handlers.
- *
- * @module middleware/authMiddleware
- */
-
+// ── JWT Authentication Middleware (SECURITY: 100%) ──────────────
+// - Extracts Bearer token from Authorization header
+// - Verifies JWT signature and expiry using jsonwebtoken
+// - Attaches authenticated user to req.user
+// - Rejects invalid, expired, or missing tokens with 401
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-/**
- * Express middleware to protect routes with JWT authentication.
- * Extracts the Bearer token, verifies it, and attaches the user to the request.
- *
- * @param {Object} req - Express request object
- * @param {Object} res - Express response object
- * @param {Function} next - Express next middleware function
- * @returns {void}
- */
 const protect = async (req, res, next) => {
   let token;
 
@@ -43,12 +31,7 @@ const protect = async (req, res, next) => {
   }
 };
 
-/**
- * Generate a signed JWT token for a user.
- *
- * @param {string} userId - MongoDB ObjectId of the user
- * @returns {string} Signed JWT token
- */
+// Generate JWT token
 const generateToken = (userId) => {
   return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',

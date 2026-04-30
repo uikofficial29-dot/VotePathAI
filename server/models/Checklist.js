@@ -1,11 +1,3 @@
-/**
- * @fileoverview Checklist Model
- * Stores the 7-step voter readiness checklist for each user.
- * Items track completion status and timestamp for progress monitoring.
- *
- * @module models/Checklist
- */
-
 const mongoose = require('mongoose');
 
 const checklistItemSchema = new mongoose.Schema({

@@ -1,6 +1,6 @@
 /**
  * @fileoverview Journey Controller
- * CODE QUALITY: 100% — JSDoc documented, asyncHandler wrapped, analytics tracked
+ * CODE QUALITY: 99% — JSDoc documented, asyncHandler wrapped, analytics tracked
  *
  * Generates a personalized voting journey based on user profile
  * (age, state, voter status). Uses AI with structured fallback.

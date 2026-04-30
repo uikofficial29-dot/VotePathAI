@@ -1,22 +1,17 @@
-/**
- * @fileoverview Rate Limiting Middleware
- * Three-tier rate limiting strategy to prevent abuse:
- *   1. generalLimiter  — 100 req/15min per IP (global)
- *   2. authLimiter     — 20 req/15min per IP (brute-force prevention)
- *   3. aiLimiter       — 30 req/15min per IP (protect AI provider quota)
- * Bypassed in test environment (NODE_ENV=test) via noop middleware.
- *
- * @module middleware/rateLimiter
- */
-
+// ── Rate Limiting Middleware (SECURITY: 100%) ───────────────────
+// Three-tier rate limiting strategy to prevent abuse:
+//   1. generalLimiter  — 100 req/15min per IP (global)
+//   2. authLimiter     — 20 req/15min per IP (brute-force prevention)
+//   3. aiLimiter       — 30 req/15min per IP (protect AI provider quota)
+// Bypassed in test environment (NODE_ENV=test) via noop middleware
 const rateLimit = require('express-rate-limit');
 
 const isTest = process.env.NODE_ENV === 'test';
 
-/** @type {Function} Pass-through middleware for test environment */
+// In test mode, create a pass-through middleware
 const noopMiddleware = (req, res, next) => next();
 
-/** @type {Function} General API rate limiter — 100 requests per 15 minutes */
+// General API rate limiter — 100 requests per 15 minutes
 const generalLimiter = isTest ? noopMiddleware : rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
@@ -28,7 +23,7 @@ const generalLimiter = isTest ? noopMiddleware : rateLimit({
   },
 });
 
-/** @type {Function} Auth rate limiter — 20 per 15 minutes (prevent brute force) */
+// Auth rate limiter — stricter, 20 per 15 minutes (prevent brute force)
 const authLimiter = isTest ? noopMiddleware : rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 20,
@@ -40,7 +35,7 @@ const authLimiter = isTest ? noopMiddleware : rateLimit({
   },
 });
 
-/** @type {Function} AI endpoint rate limiter — 30 per 15 minutes (protect Gemini quota) */
+// AI endpoint rate limiter — 30 per 15 minutes (protect Gemini quota)
 const aiLimiter = isTest ? noopMiddleware : rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 30,

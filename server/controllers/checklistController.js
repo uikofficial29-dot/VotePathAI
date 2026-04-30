@@ -1,6 +1,6 @@
 /**
  * @fileoverview Checklist Controller
- * CODE QUALITY: 100% — JSDoc documented, asyncHandler wrapped
+ * CODE QUALITY: 99% — JSDoc documented, asyncHandler wrapped
  *
  * Manages the 7-step voter readiness checklist. Items are
  * auto-completed based on user profile and manually toggled.
@@ -12,13 +12,7 @@ const Checklist = require('../models/Checklist');
 const User = require('../models/User');
 const { asyncHandler } = require('../middleware/errorHandler');
 
-/**
- * Get the voter readiness checklist for a user.
- *
- * @route GET /api/checklist/:userId
- * @param {string} req.params.userId - The user's MongoDB ObjectId
- * @returns {{ success: boolean, data: { items: Array, progress: Object } }}
- */
+// GET /api/checklist/:userId
 const getChecklist = asyncHandler(async (req, res) => {
   const checklist = await Checklist.findOne({ userId: req.params.userId });
   if (!checklist) {
@@ -41,16 +35,7 @@ const getChecklist = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * Toggle a checklist item and recalculate readiness score.
- *
- * @route POST /api/checklist/update
- * @param {Object} req.body
- * @param {string} req.body.userId - The user's MongoDB ObjectId
- * @param {string} req.body.itemKey - The checklist item key to toggle
- * @param {boolean} [req.body.completed] - Explicit completed state (toggles if omitted)
- * @returns {{ success: boolean, data: { items: Array, progress: Object } }}
- */
+// POST /api/checklist/update
 const updateChecklist = asyncHandler(async (req, res) => {
   const { userId, itemKey, completed } = req.body;
 

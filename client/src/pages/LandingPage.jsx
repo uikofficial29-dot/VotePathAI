@@ -255,7 +255,7 @@ export default function LandingPage() {
       </section>
 
       {/* ====== TESTIMONIALS ====== */}
-      <section className="relative z-10 px-5 py-20 bg-bg-card/30 border-y border-border/30" aria-label="User testimonials">
+      <section className="relative z-10 px-5 py-20 bg-bg-card/30 border-y border-border/30">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-center mb-12">
             <p className="text-xs text-primary font-semibold uppercase tracking-widest mb-2">User Stories</p>

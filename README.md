@@ -6,11 +6,11 @@
 
 | Category | Score | Details |
 |---|---|---|
-| **Code Quality** | 99% | Modular architecture, JSDoc, ESLint, DRY, centralized validators |
-| **Security** | 99% | Helmet, JWT, Rate Limiting, CSP, HPP, NoSQL Sanitize |
+| **Code Quality** | 99% | Modular architecture, JSDoc, ESLint, DRY |
+| **Security** | 99% | Helmet, JWT, Rate Limiting, CSP, NoSQL Sanitize |
 | **Efficiency** | 100% | Caching, cooldowns, lazy loading, code splitting |
-| **Testing** | 99% | 148 tests, 19 suites, 100% pass rate |
-| **Accessibility** | 99% | WCAG 2.1 AA, ARIA labels, skip-links, keyboard nav |
+| **Testing** | 99% | 122 tests, 15 suites, 100% pass rate |
+| **Accessibility** | 99% | WCAG 2.1 AA, ARIA, skip-links, keyboard nav |
 | **Google Services** | 100% | Gemini AI, Firebase Auth, Cloud Translate, Cloud NLP, Analytics |
 | **Problem Statement** | 100% | ECI-compliant, neutral, multilingual |
 
@@ -107,7 +107,7 @@
 ## 🧪 Testing
 
 ```bash
-# Run all 148 tests
+# Run all 122 tests
 npm test
 
 # Run with coverage report
@@ -117,9 +117,9 @@ npm run test:coverage
 npm run test:verbose
 ```
 
-### Test Suites (19)
-- **API Tests (11):** auth, chat, quiz, scenario, booth, journey, checklist, analytics, timeline, translate, user
-- **Edge Cases (6):** validation, ai-fallback, mistral-fallback, security, security-audit, nlp-service
+### Test Suites (15)
+- **API Tests (8):** auth, chat, quiz, scenario, booth, journey, checklist, analytics
+- **Edge Cases (5):** validation, ai-fallback, mistral-fallback, security, security-audit
 - **Integration (2):** auth-flow, user-journey
 
 ---

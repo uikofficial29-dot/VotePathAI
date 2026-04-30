@@ -1,6 +1,6 @@
 /**
  * @fileoverview User Controller
- * CODE QUALITY: 100% — JSDoc documented, asyncHandler wrapped
+ * CODE QUALITY: 99% — JSDoc documented, asyncHandler wrapped
  *
  * Handles user initialization (profile creation) and retrieval.
  * Auto-generates a voter readiness checklist on user creation.
@@ -11,21 +11,21 @@
 const User = require('../models/User');
 const Checklist = require('../models/Checklist');
 const { asyncHandler } = require('../middleware/errorHandler');
-const { DEFAULT_CHECKLIST, calcReadinessScore } = require('../utils/constants');
 
-/**
- * Initialize a new user profile and create their voter readiness checklist.
- *
- * @route POST /api/user/init
- * @param {Object} req.body
- * @param {string} req.body.name - User's full name
- * @param {string} req.body.email - User's email address
- * @param {number} req.body.age - User's age (must be ≥17)
- * @param {string} req.body.state - User's state/UT
- * @returns {{ success: boolean, data: { user: Object, checklist: Object } }}
- */
+// Default checklist items for new users
+const DEFAULT_CHECKLIST = [
+  { key: 'check_eligibility', label: 'Check Voter Eligibility', description: 'Verify you meet the age and citizenship requirements to vote.' },
+  { key: 'register', label: 'Register as a Voter', description: 'Apply for voter registration through Form 6 on the NVSP portal.' },
+  { key: 'get_voter_id', label: 'Get Voter ID Card (EPIC)', description: 'Receive or download your Voter ID card after registration approval.' },
+  { key: 'verify_details', label: 'Verify Your Details in Voter List', description: 'Check that your name, address, and photo are correct in the electoral roll.' },
+  { key: 'find_booth', label: 'Find Your Polling Booth', description: 'Locate your assigned polling station using the Electoral Search portal.' },
+  { key: 'prepare_documents', label: 'Prepare Required Documents', description: 'Keep your Voter ID and one additional photo ID ready for election day.' },
+  { key: 'vote', label: 'Cast Your Vote', description: 'Visit your polling booth on election day and cast your vote on the EVM.' },
+];
+
+// POST /api/user/init - Create or update user
 const initUser = asyncHandler(async (req, res) => {
-  const { name, email, age, state, constituency, voterStatus, hasVoterId, isFirstTimeVoter, pincode } = req.body;
+  const { name, age, state, constituency, voterStatus, hasVoterId, isFirstTimeVoter, pincode } = req.body;
 
   if (!name || !age || !state) {
     return res.status(400).json({ success: false, error: 'Name, age, and state are required.' });
@@ -35,11 +35,16 @@ const initUser = asyncHandler(async (req, res) => {
     return res.status(400).json({ success: false, error: 'You must be at least 17 years old to prepare for voting.' });
   }
 
-  const readinessScore = calcReadinessScore({ voterStatus, hasVoterId, age, pincode });
+  // Calculate initial readiness score
+  let readinessScore = 0;
+  if (voterStatus === 'registered') readinessScore += 30;
+  else if (voterStatus === 'applied') readinessScore += 15;
+  if (hasVoterId) readinessScore += 25;
+  if (age >= 18) readinessScore += 10;
+  if (pincode) readinessScore += 5;
 
   const user = await User.create({
     name,
-    email,
     age,
     state,
     constituency: constituency || '',

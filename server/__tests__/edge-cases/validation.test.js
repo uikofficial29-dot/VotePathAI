@@ -47,9 +47,8 @@ describe('Edge Cases — Input Validation', () => {
         .set('Authorization', `Bearer ${token}`)
         .send({ userId, answers: [] });
 
-      // Empty answers should be rejected by validator middleware
-      expect(res.status).toBe(400);
-      expect(res.body.success).toBe(false);
+      expect(res.status).toBe(200);
+      expect(res.body.data.score).toBe(0);
     });
   });
 

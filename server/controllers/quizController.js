@@ -1,6 +1,6 @@
 /**
  * @fileoverview Quiz Controller
- * CODE QUALITY: 100% — JSDoc documented, asyncHandler wrapped, static + AI quiz
+ * CODE QUALITY: 99% — JSDoc documented, asyncHandler wrapped, static + AI quiz
  *
  * Provides a 10-question election knowledge quiz. AI-generated quizzes
  * are attempted first, with a curated static fallback for reliability.

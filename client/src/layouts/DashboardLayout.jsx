@@ -97,7 +97,7 @@ export default function DashboardLayout() {
           </div>
 
           {/* Center: Desktop Navigation Links */}
-          <nav className="hidden lg:flex flex-1 justify-center items-center px-8 space-x-1" aria-label="Main navigation">
+          <nav className="hidden lg:flex flex-1 justify-center items-center px-8 space-x-1">
             {NAV_ITEMS.map(({ path, iconEmoji, label, end }) => (
               <NavLink key={path} to={path} end={end}
                 className={({ isActive }) =>
@@ -124,7 +124,7 @@ export default function DashboardLayout() {
 
           {/* Right: Theme Toggle, User Profile & Hamburger */}
           <div className="flex items-center gap-2">
-            <button onClick={toggleTheme} className="p-2 rounded-lg text-text-muted hover:bg-bg-elevated hover:text-accent transition-colors" title="Toggle Theme" aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
+            <button onClick={toggleTheme} className="p-2 rounded-lg text-text-muted hover:bg-bg-elevated hover:text-accent transition-colors" title="Toggle Theme">
               {isDarkMode ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
             <div className="hidden md:flex items-center gap-3 pl-2 border-l border-border ml-1">
@@ -137,7 +137,7 @@ export default function DashboardLayout() {
               </NavLink>
               <button onClick={handleLogout}
                 className="p-2 rounded-lg text-text-muted hover:text-accent hover:bg-accent/10 transition-colors"
-                title="Logout" aria-label="Sign out">
+                title="Logout">
                 <FiLogOut size={16} />
               </button>
             </div>
@@ -146,8 +146,7 @@ export default function DashboardLayout() {
             <motion.button
               onClick={() => setMobileMenuOpen(true)}
               whileTap={{ scale: 0.8 }}
-              className="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-bg-elevated hover:text-text-primary transition-colors"
-              aria-label="Open navigation menu">
+              className="lg:hidden p-2 rounded-lg text-text-secondary hover:bg-bg-elevated hover:text-text-primary transition-colors">
               <FiMenu size={22} />
             </motion.button>
           </div>
@@ -155,7 +154,7 @@ export default function DashboardLayout() {
       </header>
 
       {/* ====== MAIN CONTENT ====== */}
-      <main className="flex-1 overflow-y-auto w-full relative" id="main-content">
+      <main className="flex-1 overflow-y-auto w-full relative">
         <div className="p-4 lg:p-8 max-w-7xl mx-auto h-full">
           <Outlet />
         </div>
@@ -206,8 +205,7 @@ export default function DashboardLayout() {
                   onClick={() => setMobileMenuOpen(false)}
                   whileTap={{ scale: 0.8, rotate: 90 }}
                   whileHover={{ rotate: 90 }}
-                  className="p-2 rounded-xl text-text-muted hover:bg-bg-elevated hover:text-primary transition-colors"
-                  aria-label="Close navigation menu">
+                  className="p-2 rounded-xl text-text-muted hover:bg-bg-elevated hover:text-primary transition-colors">
                   <FiX size={20} />
                 </motion.button>
               </div>
@@ -234,7 +232,7 @@ export default function DashboardLayout() {
                 initial="hidden"
                 animate="show"
                 exit="exit"
-                className="flex-1 py-3 px-4 space-y-0.5 overflow-y-auto" aria-label="Dashboard navigation">
+                className="flex-1 py-3 px-4 space-y-0.5 overflow-y-auto">
                 {NAV_ITEMS.map(({ path, iconEmoji, label, end }) => (
                   <motion.div key={path} variants={sidebarItem}>
                     <NavLink to={path} end={end}
@@ -281,14 +279,12 @@ export default function DashboardLayout() {
                 className="p-4 border-t border-border/50 bg-bg-elevated/30">
                 <div className="flex items-center justify-between gap-3">
                   <button onClick={toggleTheme}
-                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm text-text-secondary hover:bg-bg-elevated hover:text-accent transition-all border border-border"
-                    aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
+                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm text-text-secondary hover:bg-bg-elevated hover:text-accent transition-all border border-border">
                     {isDarkMode ? <FiSun size={15} /> : <FiMoon size={15} />}
                     <span className="text-xs font-medium">{isDarkMode ? 'Light' : 'Dark'}</span>
                   </button>
                   <button onClick={handleLogout}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-primary hover:bg-primary/90 transition-colors shadow-sm shadow-primary/20"
-                    aria-label="Sign out">
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-primary hover:bg-primary/90 transition-colors shadow-sm shadow-primary/20">
                     <FiLogOut size={15} />
                     Logout
                   </button>

@@ -1,6 +1,6 @@
 /**
  * @fileoverview Booth Controller
- * CODE QUALITY: 100% — JSDoc documented, asyncHandler wrapped, structured fallback
+ * CODE QUALITY: 99% — JSDoc documented, asyncHandler wrapped, structured fallback
  *
  * Generates personalized polling booth guidance using AI with
  * fallback to structured static data from ECI guidelines.

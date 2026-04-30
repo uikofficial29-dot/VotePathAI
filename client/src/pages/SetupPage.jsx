@@ -100,29 +100,29 @@ export default function SetupPage() {
             </div>
 
             {/* Profile Form */}
-            <form onSubmit={handleSubmit} className="space-y-4" aria-label="Voter profile setup">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="setup-age" className="block text-xs text-text-secondary mb-1.5 font-medium">
+                  <label className="block text-xs text-text-secondary mb-1.5 font-medium">
                     Age <span className="text-accent">*</span>
                   </label>
-                  <input id="setup-age" type="number" className="input-field" placeholder="e.g. 19" min="17" max="120"
+                  <input type="number" className="input-field" placeholder="e.g. 19" min="17" max="120"
                     value={formData.age} onChange={e => setFormData({ ...formData, age: e.target.value })} />
                 </div>
                 <div>
-                  <label htmlFor="setup-pincode" className="block text-xs text-text-secondary mb-1.5 font-medium">
+                  <label className="block text-xs text-text-secondary mb-1.5 font-medium">
                     <FiMapPin className="inline mr-1" size={12} /> Pincode
                   </label>
-                  <input id="setup-pincode" type="text" className="input-field" placeholder="e.g. 400001"
+                  <input type="text" className="input-field" placeholder="e.g. 400001"
                     value={formData.pincode} onChange={e => setFormData({ ...formData, pincode: e.target.value })} />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="setup-state" className="block text-xs text-text-secondary mb-1.5 font-medium">
+                <label className="block text-xs text-text-secondary mb-1.5 font-medium">
                   State / UT <span className="text-accent">*</span>
                 </label>
-                <select id="setup-state" className="input-field"
+                <select className="input-field"
                   value={formData.state} onChange={e => setFormData({ ...formData, state: e.target.value })}>
                   <option value="">Select your state</option>
                   {INDIAN_STATES.map(s => <option key={s} value={s}>{s}</option>)}
@@ -130,10 +130,10 @@ export default function SetupPage() {
               </div>
 
               <div>
-                <label htmlFor="setup-voter-status" className="block text-xs text-text-secondary mb-1.5 font-medium">
+                <label className="block text-xs text-text-secondary mb-1.5 font-medium">
                   Voter Registration Status
                 </label>
-                <select id="setup-voter-status" className="input-field"
+                <select className="input-field"
                   value={formData.voterStatus} onChange={e => setFormData({ ...formData, voterStatus: e.target.value })}>
                   <option value="unknown">I don't know</option>
                   <option value="not_registered">Not registered</option>
@@ -163,8 +163,7 @@ export default function SetupPage() {
 
               <motion.button type="submit" disabled={submitting}
                 className="btn-primary w-full py-3.5 mt-3 shadow-lg shadow-primary/20"
-                whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.98 }}
-                aria-busy={submitting}>
+                whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.98 }}>
                 {submitting ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

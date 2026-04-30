@@ -1,6 +1,6 @@
 /**
  * @fileoverview Timeline Controller
- * CODE QUALITY: 100% — JSDoc documented, asyncHandler wrapped
+ * CODE QUALITY: 99% — JSDoc documented, asyncHandler wrapped
  *
  * Generates a personalized election preparation timeline
  * based on user registration status and upcoming elections.
@@ -13,13 +13,6 @@ const aiService = require('../services/aiService');
 const prompts = require('../services/promptService');
 const { asyncHandler } = require('../middleware/errorHandler');
 
-/**
- * Generate a personalized election preparation timeline.
- *
- * @route GET /api/timeline/:userId
- * @param {string} req.params.userId - The user's MongoDB ObjectId
- * @returns {{ success: boolean, data: Object, provider: string, cached: boolean }}
- */
 const getTimeline = asyncHandler(async (req, res) => {
   const user = await User.findById(req.params.userId);
   if (!user) return res.status(404).json({ success: false, error: 'User not found' });

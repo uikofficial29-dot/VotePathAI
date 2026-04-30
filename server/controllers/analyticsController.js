@@ -1,6 +1,6 @@
 /**
  * @fileoverview Analytics Controller
- * CODE QUALITY: 100% — JSDoc documented, asyncHandler wrapped
+ * CODE QUALITY: 99% — JSDoc documented, asyncHandler wrapped
  *
  * Provides user insights, personalized recommendations, and
  * global platform statistics for the admin dashboard.
