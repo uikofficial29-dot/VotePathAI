@@ -112,32 +112,29 @@ export default function ProfilePage() {
         <div className="space-y-4">
           {/* Name */}
           <div>
-            <label htmlFor="profile-name" className="block text-xs text-text-secondary mb-1.5 font-medium">Full Name</label>
-            <input id="profile-name" type="text" className="input-field" value={form.name}
-              autoComplete="name"
+            <label className="block text-xs text-text-secondary mb-1.5 font-medium">Full Name</label>
+            <input type="text" className="input-field" value={form.name}
               onChange={e => setForm({ ...form, name: e.target.value })} />
           </div>
 
           {/* Age + Pincode */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="profile-age" className="block text-xs text-text-secondary mb-1.5 font-medium">Age</label>
-              <input id="profile-age" type="number" className="input-field" min="17" max="120" value={form.age}
-                autoComplete="off"
+              <label className="block text-xs text-text-secondary mb-1.5 font-medium">Age</label>
+              <input type="number" className="input-field" min="17" max="120" value={form.age}
                 onChange={e => setForm({ ...form, age: e.target.value })} />
             </div>
             <div>
-              <label htmlFor="profile-pincode" className="block text-xs text-text-secondary mb-1.5 font-medium">Pincode</label>
-              <input id="profile-pincode" type="text" className="input-field" placeholder="e.g. 400001" value={form.pincode}
-                autoComplete="postal-code" inputMode="numeric" maxLength={6}
+              <label className="block text-xs text-text-secondary mb-1.5 font-medium">Pincode</label>
+              <input type="text" className="input-field" placeholder="e.g. 400001" value={form.pincode}
                 onChange={e => setForm({ ...form, pincode: e.target.value })} />
             </div>
           </div>
 
           {/* State */}
           <div>
-            <label htmlFor="profile-state" className="block text-xs text-text-secondary mb-1.5 font-medium">State / UT</label>
-            <select id="profile-state" className="input-field" value={form.state}
+            <label className="block text-xs text-text-secondary mb-1.5 font-medium">State / UT</label>
+            <select className="input-field" value={form.state}
               onChange={e => setForm({ ...form, state: e.target.value })}>
               <option value="">Select your state</option>
               {INDIAN_STATES.map(s => <option key={s} value={s}>{s}</option>)}
@@ -146,8 +143,8 @@ export default function ProfilePage() {
 
           {/* Voter Status */}
           <div>
-            <label htmlFor="profile-voter-status" className="block text-xs text-text-secondary mb-1.5 font-medium">Voter Registration Status</label>
-            <select id="profile-voter-status" className="input-field" value={form.voterStatus}
+            <label className="block text-xs text-text-secondary mb-1.5 font-medium">Voter Registration Status</label>
+            <select className="input-field" value={form.voterStatus}
               onChange={e => setForm({ ...form, voterStatus: e.target.value })}>
               <option value="unknown">I don't know</option>
               <option value="not_registered">Not registered</option>
@@ -157,10 +154,9 @@ export default function ProfilePage() {
           </div>
 
           {/* Checkboxes */}
-          <fieldset className="space-y-2 pt-1 border-0 p-0 m-0">
-            <legend className="sr-only">Voter information</legend>
+          <div className="space-y-2 pt-1">
             <label className="flex items-center gap-2.5 cursor-pointer group">
-              <input id="profile-has-voter-id" type="checkbox" className="w-4 h-4 accent-primary rounded"
+              <input type="checkbox" className="w-4 h-4 accent-primary rounded"
                 checked={form.hasVoterId}
                 onChange={e => setForm({ ...form, hasVoterId: e.target.checked })} />
               <span className="text-text-secondary text-xs group-hover:text-text-primary transition-colors">
@@ -168,14 +164,14 @@ export default function ProfilePage() {
               </span>
             </label>
             <label className="flex items-center gap-2.5 cursor-pointer group">
-              <input id="profile-first-time" type="checkbox" className="w-4 h-4 accent-primary rounded"
+              <input type="checkbox" className="w-4 h-4 accent-primary rounded"
                 checked={form.isFirstTimeVoter}
                 onChange={e => setForm({ ...form, isFirstTimeVoter: e.target.checked })} />
               <span className="text-text-secondary text-xs group-hover:text-text-primary transition-colors">
                 This will be my first time voting
               </span>
             </label>
-          </fieldset>
+          </div>
         </div>
 
         {/* Save Button */}

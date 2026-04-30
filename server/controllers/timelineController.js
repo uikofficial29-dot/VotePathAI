@@ -13,15 +13,7 @@ const aiService = require('../services/aiService');
 const prompts = require('../services/promptService');
 const { asyncHandler } = require('../middleware/errorHandler');
 
-/**
- * Retrieve a personalized election preparation timeline for a user.
- *
- * @route GET /api/timeline/:userId
- * @param {string} req.params.userId - MongoDB ObjectId of the target user
- * @returns {{ success: boolean, data: Object, provider: string, cached: boolean }}
- */
 const getTimeline = asyncHandler(async (req, res) => {
-
   const user = await User.findById(req.params.userId);
   if (!user) return res.status(404).json({ success: false, error: 'User not found' });
 
